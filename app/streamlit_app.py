@@ -2,7 +2,6 @@
 """Professional Streamlit app for document clustering and topic modeling."""
 
 import json
-import pickle
 import subprocess
 import sys
 from pathlib import Path
@@ -95,20 +94,17 @@ def ensure_models_exist(artifact_dir: str = "artifacts") -> bool:
 
 @st.cache_resource
 def load_models(artifact_dir: str = "artifacts"):
-    """Load trained models from artifacts (cached)."""
+    """Load trained models from artifacts securely via ArtifactManager (cached singleton)."""
     models_dir = Path(artifact_dir) / "models"
 
     try:
-        with open(models_dir / "vectorizer.pkl", "rb") as f:
-            vectorizer = pickle.load(f)
+        from src.utils.artifacts import ArtifactManager
+        mgr = ArtifactManager(artifact_dir=artifact_dir)
+        vectorizer = mgr.load_model("vectorizer")
+        clusterer = mgr.load_model("clusterer")
+        topic_modeler = mgr.load_model("topic_modeler")
 
-        with open(models_dir / "clusterer.pkl", "rb") as f:
-            clusterer = pickle.load(f)
-
-        with open(models_dir / "topic_modeler.pkl", "rb") as f:
-            topic_modeler = pickle.load(f)
-
-        with open(models_dir / "config.json") as f:
+        with open(models_dir / "config.json", "r", encoding="utf-8") as f:
             config = json.load(f)
 
         return vectorizer, clusterer, topic_modeler, config

@@ -2,7 +2,6 @@
 
 import logging
 import json
-import pickle
 from pathlib import Path
 from typing import Optional, Dict, Any
 import sys
@@ -16,6 +15,7 @@ from src.models.topic_modeling import TopicModeler
 from src.evaluation.metrics import EvaluationMetrics
 from src.explainability.explainer import ClusterExplainer
 from src.visualization.plots import Visualizer
+from src.utils.artifacts import ArtifactManager
 from src.logger import get_logger
 
 logger = logging.getLogger(__name__)
@@ -193,15 +193,11 @@ class Pipeline:
         models_dir = self.artifact_dir / "models"
         models_dir.mkdir(parents=True, exist_ok=True)
 
-        # Save models
-        with open(models_dir / "vectorizer.pkl", "wb") as f:
-            pickle.dump(self.vectorizer, f)
-
-        with open(models_dir / "clusterer.pkl", "wb") as f:
-            pickle.dump(self.clusterer, f)
-
-        with open(models_dir / "topic_modeler.pkl", "wb") as f:
-            pickle.dump(self.topic_modeler, f)
+        # Save models safely via ArtifactManager (skops.io or npz [allow_pickle=False] + json)
+        artifact_mgr = ArtifactManager(artifact_dir=str(self.artifact_dir))
+        artifact_mgr.save_model(self.vectorizer, "vectorizer")
+        artifact_mgr.save_model(self.clusterer, "clusterer")
+        artifact_mgr.save_model(self.topic_modeler, "topic_modeler")
 
         # Save config
         with open(models_dir / "config.json", "w") as f:

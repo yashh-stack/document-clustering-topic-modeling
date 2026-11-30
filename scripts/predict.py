@@ -2,7 +2,6 @@
 
 import argparse
 import json
-import pickle
 import sys
 from pathlib import Path
 import numpy as np
@@ -13,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 from src.logger import get_logger
 from src.schema import PredictionResult
 from src.utils.nltk_utils import ensure_nltk_resources
+from src.utils.artifacts import ArtifactManager
 
 logger = get_logger(__name__)
 
@@ -24,18 +24,11 @@ except Exception as e:
 
 
 def load_models(artifact_dir: str):
-    """Load trained models from artifacts."""
-    models_dir = Path(artifact_dir) / "models"
-
-    with open(models_dir / "vectorizer.pkl", "rb") as f:
-        vectorizer = pickle.load(f)
-
-    with open(models_dir / "clusterer.pkl", "rb") as f:
-        clusterer = pickle.load(f)
-
-    with open(models_dir / "topic_modeler.pkl", "rb") as f:
-        topic_modeler = pickle.load(f)
-
+    """Load trained models from artifacts securely via ArtifactManager."""
+    mgr = ArtifactManager(artifact_dir=artifact_dir)
+    vectorizer = mgr.load_model("vectorizer")
+    clusterer = mgr.load_model("clusterer")
+    topic_modeler = mgr.load_model("topic_modeler")
     return vectorizer, clusterer, topic_modeler
 
 
