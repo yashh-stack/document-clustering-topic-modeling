@@ -46,9 +46,9 @@ dev = ["pytest>=6.0", "pytest-cov", "ruff", "black"]
 all = ["streamlit", "plotly"]
 
 [project.urls]
-Homepage = "https://github.com/Yashsh101/document-clustering-topic-modeling"
-Documentation = "https://github.com/Yashsh101/document-clustering-topic-modeling"
-Repository = "https://github.com/Yashsh101/document-clustering-topic-modeling.git"
+Homepage = "https://github.com/yashh-stack/document-clustering-topic-modeling"
+Documentation = "https://github.com/yashh-stack/document-clustering-topic-modeling"
+Repository = "https://github.com/yashh-stack/document-clustering-topic-modeling.git"
 
 [tool.black]
 line-length = 100
