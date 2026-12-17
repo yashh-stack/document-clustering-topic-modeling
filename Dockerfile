@@ -25,5 +25,5 @@ EXPOSE 8501
 # Set environment variables
 ENV PYTHONUNBUFFERED=1
 
-# Run Streamlit app by default
-CMD ["streamlit", "run", "app/streamlit_app.py"]
+# Run Streamlit app on Cloud Run PORT
+CMD ["sh", "-c", "streamlit run app/streamlit_app.py --server.port=${PORT:-8080} --server.address=0.0.0.0 --server.headless=true"]
