@@ -4,7 +4,6 @@ Unsupervised NLP pipeline for grouping documents, extracting interpretable topic
 
 ## Live Demo
 
-- Streamlit demo: https://document-clustering-topic-modeling-fckmphgfctfun5zxdxuor3.streamlit.app/
 - Local app: `streamlit run app/streamlit_app.py`
 
 ## Visual Proof
